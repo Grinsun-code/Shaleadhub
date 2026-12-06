@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShaleadPublish (Beta) for Linux | ShaleadHub</title>
+  <meta name="description" content="ShaleadPublish is a desktop workspace for Linux, free during public beta. Local, encrypted, with no cloud sync or analytics.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">ShaleadHub</a>
+  <nav>
+    <a href="shalead-publish.html">ShaleadPublish</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <h1>ShaleadPublish <span class="badge">BETA</span></h1>
+  <p class="lead">A desktop workspace for your websites, accounts, drafts and notes—free during public beta. Stored on your Linux computer.</p>
+
+  <div class="notice">
+    <strong>Public beta, Linux only.</strong> Version 0.1.0 is free to use during the public beta with no paid checkout yet, and has not had an independent security review.
+    Future stable releases may introduce a paid license, while any v0.1.0 beta build you install remains usable offline.
+    Do not rely on it as your only copy of important passwords or other high-value secrets.
+    Keep backups, and keep your app password and recovery key somewhere safe.
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>Websites.</strong> Keep a list of the sites you use. Opening a site uses your default browser on every system.</li>
+    <li><strong>Accounts.</strong> Store a label, a username and an optional password for each site. Passwords are kept in your system's keyring, not in the database, and are encrypted before they are stored.</li>
+    <li><strong>Copy and show.</strong> Copy a username with one click. Passwords are not copied unless you turn that on. <em>Show password</em> displays a password on screen for 20 seconds without copying it.</li>
+    <li><strong>Two-factor codes.</strong> Store 2FA secrets and view the codes. They are protected by a separate 2FA PIN, which you enter the first time you show a code after opening the app. The PIN is forgotten when the app locks or after 5 minutes without use.</li>
+    <li><strong>Drafts.</strong> Write drafts, add up to 10 images per draft (each up to 5 MB), and copy the text. Export a draft as an encrypted file protected by a passphrase you choose for that file.</li>
+    <li><strong>Search.</strong> Press Ctrl+K while the app window is active to search websites, accounts and drafts. Passwords, 2FA codes and notes are not searched.</li>
+    <li><strong>Backups.</strong> Create encrypted backups and restore them from Settings. A backup opens with your app password or recovery key.</li>
+    <li><strong>Auto-lock.</strong> The app locks after 5, 15 or 30 minutes without activity (15 by default), and when you choose Lock now.</li>
+    <li><strong>Security checks.</strong> Settings shows the result of a few checks on this computer. These checks read settings. They do not confirm that your computer is secure.</li>
+  </ul>
+
+  <h2>Linux: separate browser windows</h2>
+  <p>
+    On Linux, <em>Open in its own profile</em> opens an account's site in a separate, temporary
+    browser window. The window's data is erased when you close it or lock the app. This works with
+    Chrome, Chromium, Brave, Edge and Firefox installed as regular packages.
+  </p>
+  <p>
+    Browsers installed from Snap or Flatpak stores are not supported, because they cannot use a
+    separate profile folder. The app refuses to open accounts in them. Install the regular version.
+  </p>
+
+  <h2>Windows and Android</h2>
+  <p>
+    Version 0.1.0 is not available for Windows or Android. These platforms are not released yet.
+  </p>
+
+  <h2>What ShaleadPublish does not do</h2>
+  <ul>
+    <li>It does not sync between devices, and there is no phone app.</li>
+    <li>It does not fill login forms or type into websites.</li>
+    <li>It does not create an account, and it does not collect or send your data.</li>
+    <li>It cannot recover your data if you lose both your app password and your recovery key.</li>
+    <li>It cannot recover saved 2FA codes if you lose your 2FA PIN. You would need to set up two-factor sign-in again on each website.</li>
+    <li>It cannot erase your browser's own cookies and sign-in data on Windows or Android, where accounts open in your default browser.</li>
+    <li>It does not protect against malware that runs with administrator rights or fully controls your desktop.</li>
+  </ul>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>A Debian or Ubuntu based Linux system with a 64-bit (amd64) processor.</li>
+    <li>A running keyring service, such as gnome-keyring, to store passwords.</li>
+    <li>Recommended: zenity or kdialog, so the file dialogs for drafts open.</li>
+    <li>Recommended on X11 desktops: xprintidle, for idle detection across the whole computer.</li>
+  </ul>
+  <p>The app was tested on Debian 12 during development.</p>
+
+  <h2 id="download">Download (Linux, version 0.1.0)</h2>
+  <p>Before you install, check the file. The checksum and the signature each prove a different thing.</p>
+  <p>
+    <a class="button" href="downloads/shalead-publish_0.1.0_amd64.deb">Download the .deb package</a>
+    <a class="button" href="downloads/shalead-publish_0.1.0_amd64.deb.sha256">Checksum</a>
+    <a class="button" href="downloads/shalead-publish_0.1.0_amd64.deb.asc">Signature</a>
+    <a class="button" href="downloads/shalead-release-key.asc">Public key</a>
+  </p>
+
+  <h3>1. Check the checksum</h3>
+  <p>In the folder where you saved the files:</p>
+  <pre>sha256sum -c shalead-publish_0.1.0_amd64.deb.sha256</pre>
+  <p>The result should say <code>OK</code>.</p>
+
+  <h3>2. Check the signature</h3>
+  <p>Import the public key once, then verify the package:</p>
+  <pre>gpg --import shalead-release-key.asc
+gpg --verify shalead-publish_0.1.0_amd64.deb.asc shalead-publish_0.1.0_amd64.deb</pre>
+  <p>
+    Look for <code>Good signature from "ShaleadHub"</code>. A warning that the key is not certified
+    is normal for a new key. If a public key fingerprint is published for this release, compare it with:
+  </p>
+  <pre>Not published yet for beta v0.1.0 (verify file via sha256sum if no GPG key is included)</pre>
+
+  <h3>3. Install</h3>
+  <pre>sudo apt install ./shalead-publish_0.1.0_amd64.deb</pre>
+  <p>
+    To remove the app, run <code>sudo apt remove shalead-publish</code>. Removing the app does not
+    delete your data folder. Keep a backup before you remove it.
+  </p>
+
+  <h2>Feedback</h2>
+  <p>
+    This is a public beta release, free during beta. Please send bug reports, questions and suggestions to
+    <a href="mailto:support@shaleadhub.com">support@shaleadhub.com</a>.
+  </p>
+</main>
+
+<footer>
+  <p>&copy; 2026 ShaleadHub. ShaleadPublish is a product of ShaleadHub. See the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy notice</a>.</p>
+</footer>
+</body>
+</html>
