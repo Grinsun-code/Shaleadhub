@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ShaleadPublish (Beta) for Linux | ShaleadHub</title>
-  <meta name="description" content="ShaleadPublish is a desktop workspace for Linux, free during public beta. Local, encrypted, with no cloud sync or analytics.">
+  <meta name="description" content="ShaleadPublish is a beta desktop workspace for Linux. Data is stored on your computer, encrypted, with no cloud sync or analytics.">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -12,6 +12,7 @@
   <a class="brand" href="index.html">ShaleadHub</a>
   <nav>
     <a href="shalead-publish.html">ShaleadPublish</a>
+    <a href="licence.html">Licence</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="index.html#contact">Contact</a>
@@ -20,11 +21,10 @@
 
 <main>
   <h1>ShaleadPublish <span class="badge">BETA</span></h1>
-  <p class="lead">A desktop workspace for your websites, accounts, drafts and notes—free during public beta. Stored on your Linux computer.</p>
+  <p class="lead">A desktop workspace for your websites, accounts, drafts and notes, stored on your Linux computer.</p>
 
   <div class="notice">
-    <strong>Public beta, Linux only.</strong> Version 0.1.0 is free to use during the public beta with no paid checkout yet, and has not had an independent security review.
-    Future stable releases may introduce a paid license, while any v0.1.0 beta build you install remains usable offline.
+    <strong>Beta, Linux only.</strong> Version 0.1.0 has not had an independent security review.
     Do not rely on it as your only copy of important passwords or other high-value secrets.
     Keep backups, and keep your app password and recovery key somewhere safe.
   </div>
@@ -32,9 +32,9 @@
   <h2>What it does</h2>
   <ul>
     <li><strong>Websites.</strong> Keep a list of the sites you use. Opening a site uses your default browser on every system.</li>
-    <li><strong>Accounts.</strong> Store a label, a username and an optional password for each site. Passwords are kept in your system's keyring, not in the database, and are encrypted before they are stored.</li>
+    <li><strong>Accounts.</strong> Store a label, a username and an optional password for each site. Usernames are kept in the encrypted database. Passwords are encrypted and kept in your system's keyring, not in the database.</li>
     <li><strong>Copy and show.</strong> Copy a username with one click. Passwords are not copied unless you turn that on. <em>Show password</em> displays a password on screen for 20 seconds without copying it.</li>
-    <li><strong>Two-factor codes.</strong> Store 2FA secrets and view the codes. They are protected by a separate 2FA PIN, which you enter the first time you show a code after opening the app. The PIN is forgotten when the app locks or after 5 minutes without use.</li>
+    <li><strong>Two-factor codes.</strong> Store 2FA secrets and view the codes. They are protected by a separate 2FA PIN, which you create the first time you set up or show a code. The PIN is forgotten when the app locks or after 5 minutes without use.</li>
     <li><strong>Drafts.</strong> Write drafts, add up to 10 images per draft (each up to 5 MB), and copy the text. Export a draft as an encrypted file protected by a passphrase you choose for that file.</li>
     <li><strong>Search.</strong> Press Ctrl+K while the app window is active to search websites, accounts and drafts. Passwords, 2FA codes and notes are not searched.</li>
     <li><strong>Backups.</strong> Create encrypted backups and restore them from Settings. A backup opens with your app password or recovery key.</li>
@@ -55,7 +55,9 @@
 
   <h2>Windows and Android</h2>
   <p>
-    Version 0.1.0 is not available for Windows or Android. These platforms are not released yet.
+    Version 0.1.0 is not available for Windows or Android. Accounts and websites on those systems
+    open in your default browser, which keeps its own cookies and sign-in data. ShaleadPublish cannot
+    erase that browser data.
   </p>
 
   <h2>What ShaleadPublish does not do</h2>
@@ -65,7 +67,6 @@
     <li>It does not create an account, and it does not collect or send your data.</li>
     <li>It cannot recover your data if you lose both your app password and your recovery key.</li>
     <li>It cannot recover saved 2FA codes if you lose your 2FA PIN. You would need to set up two-factor sign-in again on each website.</li>
-    <li>It cannot erase your browser's own cookies and sign-in data on Windows or Android, where accounts open in your default browser.</li>
     <li>It does not protect against malware that runs with administrator rights or fully controls your desktop.</li>
   </ul>
 
@@ -97,10 +98,10 @@
   <pre>gpg --import shalead-release-key.asc
 gpg --verify shalead-publish_0.1.0_amd64.deb.asc shalead-publish_0.1.0_amd64.deb</pre>
   <p>
-    Look for <code>Good signature from "ShaleadHub"</code>. A warning that the key is not certified
-    is normal for a new key. If a public key fingerprint is published for this release, compare it with:
+    Look for <code>Good signature from "shaleadhub"</code>. A warning that the key is not certified
+    is normal for a new key. To confirm the key itself, compare its fingerprint with the one shown here:
   </p>
-  <pre>Not published yet for beta v0.1.0 (verify file via sha256sum if no GPG key is included)</pre>
+  <pre>[Key fingerprint, to be published when the release key is created]</pre>
 
   <h3>3. Install</h3>
   <pre>sudo apt install ./shalead-publish_0.1.0_amd64.deb</pre>
@@ -108,16 +109,23 @@ gpg --verify shalead-publish_0.1.0_amd64.deb.asc shalead-publish_0.1.0_amd64.deb
     To remove the app, run <code>sudo apt remove shalead-publish</code>. Removing the app does not
     delete your data folder. Keep a backup before you remove it.
   </p>
+  <p>
+    Use of the software is governed by the <a href="licence.html">licence</a>.
+  </p>
 
   <h2>Feedback</h2>
   <p>
-    This is a public beta release, free during beta. Please send bug reports, questions and suggestions to
+    This is a beta. Please send bug reports, questions and suggestions to
     <a href="mailto:support@shaleadhub.com">support@shaleadhub.com</a>.
   </p>
 </main>
 
 <footer>
-  <p>&copy; 2026 ShaleadHub. ShaleadPublish is a product of ShaleadHub. See the <a href="terms.html">terms</a> and the <a href="privacy.html">privacy notice</a>.</p>
+  <p>
+    &copy; 2026 ShaleadHub. ShaleadPublish is a product of ShaleadHub. See the
+    <a href="licence.html">licence</a>, <a href="terms.html">terms</a> and
+    <a href="privacy.html">privacy notice</a>.
+  </p>
 </footer>
 </body>
 </html>
