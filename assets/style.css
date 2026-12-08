@@ -22,67 +22,99 @@
   }
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
 
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--fg);
   background: var(--bg);
+  overflow-wrap: anywhere;
 }
 
-header, footer {
-  background: var(--card);
-  border-color: var(--border);
-}
-
+/* Header: wraps onto several lines on narrow screens instead of overflowing */
 header {
+  background: var(--card);
   border-bottom: 1px solid var(--border);
-  padding: 1rem 1.5rem;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
 }
 
-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 3rem;
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 }
 
 nav a {
-  margin-right: 1.25rem;
   color: var(--accent);
   text-decoration: none;
 }
 
-nav a:hover, nav a:focus { text-decoration: underline; }
+nav a:hover,
+nav a:focus {
+  text-decoration: underline;
+}
 
 .brand {
   font-weight: 700;
   font-size: 1.15rem;
-  margin-right: 2rem;
   color: var(--fg);
   text-decoration: none;
 }
 
+/* Main column: fills narrow screens, centred and capped on wide ones */
 main {
+  width: 100%;
   max-width: 820px;
   margin: 0 auto;
-  padding: 2rem 1.5rem 0;
+  padding: 1.5rem 1.25rem 0;
+  min-width: 0;
 }
 
-h1 { font-size: 2rem; margin-bottom: 0.25rem; }
-h2 { font-size: 1.35rem; margin-top: 2.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
-h3 { font-size: 1.05rem; margin-top: 1.5rem; }
+h1 {
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  line-height: 1.25;
+  margin: 0 0 0.25rem;
+}
 
-.lead { color: var(--muted); font-size: 1.1rem; }
+h2 {
+  font-size: clamp(1.2rem, 4vw, 1.35rem);
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin-top: 1.25rem;
+}
+
+p, li {
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
 
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 1.25rem 1.5rem;
+  padding: 1rem 1.25rem;
   margin: 1rem 0;
 }
 
@@ -90,7 +122,7 @@ h3 { font-size: 1.05rem; margin-top: 1.5rem; }
   background: var(--warn-bg);
   border: 1px solid var(--warn-border);
   border-radius: 8px;
-  padding: 1rem 1.25rem;
+  padding: 0.9rem 1.1rem;
   margin: 1rem 0;
 }
 
@@ -105,6 +137,7 @@ h3 { font-size: 1.05rem; margin-top: 1.5rem; }
   vertical-align: middle;
 }
 
+/* Code blocks scroll sideways only if a line truly cannot wrap */
 code, pre {
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   font-size: 0.9rem;
@@ -115,26 +148,74 @@ pre {
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.9rem 1rem;
-  overflow-x: auto;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
 }
 
-a { color: var(--accent); }
+a {
+  color: var(--accent);
+}
 
-ul { padding-left: 1.25rem; }
-li { margin: 0.35rem 0; }
+ul {
+  padding-left: 1.25rem;
+}
 
+li {
+  margin: 0.35rem 0;
+}
+
+/* Buttons: side by side on desktop, full width on phones */
 .button {
   display: inline-block;
-  margin: 0.5rem 0.5rem 0.5rem 0;
-  padding: 0.6rem 1.1rem;
+  margin: 0.35rem 0.5rem 0.35rem 0;
+  padding: 0.65rem 1.1rem;
   border-radius: 6px;
   background: var(--accent);
   color: #ffffff;
   text-decoration: none;
   font-weight: 600;
+  text-align: center;
 }
 
 @media (prefers-color-scheme: dark) {
-  .button { color: #101418; }
+  .button {
+    color: #101418;
+  }
 }
+
+footer {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 1.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 3rem;
+}
+
+/* Phones and narrow windows */
+@media (max-width: 600px) {
+  header {
+    padding: 0.85rem 1rem;
+  }
+
+  main {
+    padding: 1.25rem 1rem 0;
+  }
+
+  .card,
+  .notice {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .button {
+    display: block;
+    margin: 0.5rem 0;
+  }
+
+  nav a {
+    font-size: 0.95rem;
+  }
+}
+
+
