@@ -76,7 +76,7 @@ nav a:focus {
 /* Wide layout: the content uses the window width, with a comfortable maximum */
 main {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1250px;
   margin: 0 auto;
   padding: 2rem 2rem 0;
   min-width: 0;
